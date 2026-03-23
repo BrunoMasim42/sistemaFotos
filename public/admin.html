@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel - Carrossel de Fotos</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <section id="loginSection" class="login-wrap hidden">
+    <div class="card login-card">
+      <h1>Entrar no painel</h1>
+      <p class="muted">Gerencie até 50 fotos ou mais, defina o tempo de exibição e publique para a TV remota.</p>
+      <form id="loginForm" class="form-grid">
+        <label>E-mail
+          <input type="email" name="email" placeholder="admin@admin.com" required />
+        </label>
+        <label>Senha
+          <input type="password" name="password" placeholder="••••••••" required />
+        </label>
+        <button class="btn btn-primary" type="submit">Entrar</button>
+        <div id="loginMessage" class="small"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="appSection" class="hidden">
+    <header class="topbar">
+      <div class="container row">
+        <div>
+          <h1 style="margin:0">Painel do Carrossel</h1>
+          <div class="muted small">Link da TV: <a style="color:#86efac" href="/tv" target="_blank">/tv</a></div>
+        </div>
+        <button id="logoutBtn" class="btn btn-secondary">Sair</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="stats">
+        <div class="card stat"><span class="muted">Total de fotos</span><strong id="statTotal">0</strong></div>
+        <div class="card stat"><span class="muted">Fotos ativas</span><strong id="statActive">0</strong></div>
+        <div class="card stat"><span class="muted">Faixa de tempo</span><strong>5 a 30s</strong></div>
+      </section>
+
+      <section class="card" style="margin-top:24px">
+        <h2 style="margin-top:0">Upload de fotos</h2>
+        <div class="upload-grid">
+          <label>Selecione imagens (JPG, PNG ou WEBP)
+            <input id="photoFiles" type="file" accept=".jpg,.jpeg,.png,.webp" multiple />
+          </label>
+          <label>Tempo padrão para as novas fotos
+            <input id="defaultSeconds" type="number" min="5" max="30" value="5" />
+          </label>
+          <div>
+            <button id="uploadBtn" class="btn btn-primary">Enviar fotos</button>
+          </div>
+          <div class="muted small">Cada foto poderá ser editada depois individualmente. O sistema suporta no mínimo 50 fotos.</div>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <label>Buscar por título
+          <input id="searchInput" type="text" placeholder="Digite para filtrar" />
+        </label>
+        <div class="card">
+          <div class="small muted">Arraste manualmente usando os botões</div>
+          <div class="small">Use ↑ e ↓ para reordenar</div>
+        </div>
+        <button id="refreshBtn" class="btn btn-secondary">Atualizar lista</button>
+      </section>
+
+      <section id="photosList" class="photos-list"></section>
+    </main>
+  </section>
+
+  <script src="/static/admin.js"></script>
+</body>
+</html>
